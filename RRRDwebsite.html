@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تنفس بهدوء</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+    font-family:Arial;
+    background: linear-gradient(135deg, #a78bfa, #f9a8d4);
+}
+
+.circle{
+    width:150px;
+    height:150px;
+    background:#ffffff66;
+    border-radius:50%;
+    margin-bottom:20px;
+    transition: transform 2s ease;
+}
+
+h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+#timer{
+    color:white;
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#6b21a8;
+    font-size:16px;
+    cursor:pointer;
+    margin:5px;
+}
+
+button:hover{
+    background:#f3e8ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle" id="circle"></div>
+
+<h1 id="text">اضغطي ابدأ التنفس</h1>
+<div id="timer">الوقت: 0 ثانية</div>
+
+<div>
+<button onclick="startBreathing()">ابدأ</button>
+<button onclick="stopBreathing()">إنهاء</button>
+</div>
+
+<script>
+
+let circle = document.getElementById("circle");
+let text = document.getElementById("text");
+let timerText = document.getElementById("timer");
+
+let breathInterval;
+let timerInterval;
+let started = false;
+let time = 0;
+
+function startBreathing(){
+
+if(started) return;
+started = true;
+
+time = 0;
+timerText.innerHTML = "الوقت: 0 ثانية";
+
+text.innerHTML = "شهيق";
+circle.style.transform = "scale(1.5)";
+
+// حركة التنفس
+breathInterval = setInterval(() => {
+
+if(text.innerHTML == "شهيق"){
+    text.innerHTML = "زفير";
+    circle.style.transform = "scale(1)";
+}
+else{
+    text.innerHTML = "شهيق";
+    circle.style.transform = "scale(1.5)";
+}
+
+},2000);
+
+// عداد الوقت
+timerInterval = setInterval(() => {
+
+time++;
+timerText.innerHTML = "الوقت: " + time + " ثانية";
+
+},1000);
+
+}
+
+function stopBreathing(){
+
+clearInterval(breathInterval);
+clearInterval(timerInterval);
+
+started = false;
+
+text.innerHTML = "تم إنهاء التمرين 🌸";
+circle.style.transform = "scale(1)";
+}
+
+</script>
+
+</body>
+</html>
